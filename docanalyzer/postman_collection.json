@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "DocAnalyzer API",
+    "description": "Django REST API for document upload, text extraction, and LLM-based structured summarization.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "document_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/health/", "host": ["{{base_url}}"], "path": ["api", "health", ""] }
+      }
+    },
+    {
+      "name": "Upload Document",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "{{base_url}}/api/documents/upload/", "host": ["{{base_url}}"], "path": ["api", "documents", "upload", ""] },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "" }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"id\": 1,\n  \"original_filename\": \"resume.pdf\",\n  \"file_type\": \"pdf\",\n  \"file_size\": 45210,\n  \"status\": \"completed\",\n  \"error_message\": \"\",\n  \"retry_count\": 0,\n  \"extracted_text\": \"...\",\n  \"llm_title\": \"Software Engineer Resume\",\n  \"llm_summary\": \"A resume detailing experience in backend development...\",\n  \"llm_keywords\": [\"Python\", \"Django\", \"REST API\"],\n  \"llm_language\": \"English\",\n  \"llm_word_count\": 512,\n  \"llm_raw_response\": {\"provider\": \"anthropic\", \"raw_text\": \"...\"},\n  \"uploaded_at\": \"2026-08-17T10:00:00Z\",\n  \"updated_at\": \"2026-08-17T10:00:05Z\",\n  \"processing_started_at\": \"2026-08-17T10:00:01Z\",\n  \"processed_at\": \"2026-08-17T10:00:05Z\",\n  \"file_url\": \"http://localhost:8000/media/documents/2026/08/17/abcd1234_resume.pdf\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "List Documents",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/documents/", "host": ["{{base_url}}"], "path": ["api", "documents", ""] }
+      }
+    },
+    {
+      "name": "List Documents - Filter by Status",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/documents/?status=completed",
+          "host": ["{{base_url}}"],
+          "path": ["api", "documents", ""],
+          "query": [{ "key": "status", "value": "completed" }]
+        }
+      }
+    },
+    {
+      "name": "Get Document Detail",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/documents/{{document_id}}/", "host": ["{{base_url}}"], "path": ["api", "documents", "{{document_id}}", ""] }
+      }
+    },
+    {
+      "name": "Retry Document Processing",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "{{base_url}}/api/documents/{{document_id}}/retry/", "host": ["{{base_url}}"], "path": ["api", "documents", "{{document_id}}", "retry", ""] }
+      }
+    },
+    {
+      "name": "Delete Document",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{base_url}}/api/documents/{{document_id}}/delete/", "host": ["{{base_url}}"], "path": ["api", "documents", "{{document_id}}", "delete", ""] }
+      }
+    }
+  ]
+}
